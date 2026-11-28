@@ -1,0 +1,17 @@
+{
+  "$schema": "../node_modules/@companion-module/base/assets/manifest.schema.json",
+  "id": "unifi-presence",
+  "name": "unifi-presence",
+  "shortname": "unifi-presence",
+  "description": "Show whether key staff are on site, based on their phones being connected to a UniFi network",
+  "version": "0.1.2",
+  "license": "MIT",
+  "repository": "https://github.com/quincyowen/companion-module-unifi-presence",
+  "bugs": "https://github.com/quincyowen/companion-module-unifi-presence/issues",
+  "maintainers": [{ "name": "Judson Bartels", "email": "judson@quincyowen.com" }],
+  "legacyIds": [],
+  "runtime": { "type": "node22", "api": "nodejs-ipc", "apiVersion": "0.0.0", "entrypoint": "../dist/main.js" },
+  "manufacturer": "Ubiquiti",
+  "products": ["UniFi Network", "UniFi Dream Machine"],
+  "keywords": ["Presence", "Wi-Fi", "Network", "Staff"]
+}
