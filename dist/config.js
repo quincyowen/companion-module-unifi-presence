@@ -8,7 +8,7 @@ export function withDefaults(c) {
         username: c.username ?? '',
         site: (c.site || '').trim() || 'default',
         pollSec: Math.min(300, Math.max(5, Number(c.pollSec) || 15)),
-        awayMin: Math.min(240, Math.max(0, Number(c.awayMin ?? 10))),
+        awayMin: Math.min(240, Math.max(0, Number.isFinite(Number(c.awayMin ?? 10)) ? Number(c.awayMin ?? 10) : 10)),
         peopleCount: Math.min(MAX_PEOPLE, Math.max(1, Number(c.peopleCount) || 6)),
     };
     return out;
