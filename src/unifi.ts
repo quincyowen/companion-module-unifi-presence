@@ -208,8 +208,9 @@ export class UnifiClient {
 	}
 }
 
-function parseHost(host: string): { hostname: string; port: number } {
+export function parseHost(host: string): { hostname: string; port: number } {
 	const h = host.trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '')
+	if (!h.startsWith('[') && (h.match(/:/g) ?? []).length > 1) return { hostname: h, port: 443 }
 	const m = h.match(/^\[?([^\]]+?)\]?(?::(\d+))?$/)
 	return { hostname: m?.[1] ?? h, port: m?.[2] ? Number(m[2]) : 443 }
 }
