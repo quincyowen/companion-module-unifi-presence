@@ -6,7 +6,7 @@ export function withDefaults(c) {
         host: (c.host || '').trim(),
         authMode: c.authMode === 'login' ? 'login' : 'apikey',
         username: c.username ?? '',
-        site: (c.site || 'default').trim(),
+        site: (c.site || '').trim() || 'default',
         pollSec: Math.min(300, Math.max(5, Number(c.pollSec) || 15)),
         awayMin: Math.min(240, Math.max(0, Number(c.awayMin ?? 10))),
         peopleCount: Math.min(MAX_PEOPLE, Math.max(1, Number(c.peopleCount) || 6)),
