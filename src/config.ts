@@ -19,6 +19,13 @@ export interface Secrets {
 	password?: string
 }
 
+/** A minutes value from config, or the fallback when it is blank or not a number. */
+function minutesOr(v: unknown, fallback: number): number {
+	if (v == null || String(v).trim() === '') return fallback
+	const n = Number(v)
+	return Number.isFinite(n) ? n : fallback
+}
+
 export function withDefaults(c: Partial<Config>): Config {
 	const out: Config = {
 		...c,
@@ -27,7 +34,7 @@ export function withDefaults(c: Partial<Config>): Config {
 		username: c.username ?? '',
 		site: (c.site || '').trim() || 'default',
 		pollSec: Math.min(300, Math.max(5, Number(c.pollSec) || 15)),
-		awayMin: Math.min(240, Math.max(0, Number.isFinite(Number(c.awayMin ?? 10)) ? Number(c.awayMin ?? 10) : 10)),
+		awayMin: Math.min(240, Math.max(0, minutesOr(c.awayMin, 10))),
 		peopleCount: Math.min(MAX_PEOPLE, Math.max(1, Number(c.peopleCount) || 6)),
 	}
 	return out
