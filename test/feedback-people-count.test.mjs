@@ -20,3 +20,40 @@ const feedbacks = getFeedbacks(self)
 const check = (id, options = {}, image) => feedbacks[id].callback({ options, image })
 
 // Tests go below this line.
+
+const set = (a, b, c) => { states[1] = a; states[2] = b; states[3] = c }
+
+test('anyone on site', async (t) => {
+	set('onsite', 'offsite', 'onsite')
+	assert.equal(check('people_count', { when: 'any' }), true)
+	set('offsite', 'offsite', 'offsite')
+	assert.equal(check('people_count', { when: 'any' }), false)
+	set('onsite', 'offsite', 'onsite')
+	assert.equal(check('people_count', {}), true)
+})
+
+test('everyone on site', async (t) => {
+	set('onsite', 'onsite', 'onsite')
+	assert.equal(check('people_count', { when: 'all' }), true)
+	set('onsite', 'offsite', 'onsite')
+	assert.equal(check('people_count', { when: 'all' }), false)
+})
+
+test('nobody on site', async (t) => {
+	set('offsite', 'offsite', 'offsite')
+	assert.equal(check('people_count', { when: 'none' }), true)
+	set('onsite', 'offsite', 'offsite')
+	assert.equal(check('people_count', { when: 'none' }), false)
+})
+
+test('at least N', async (t) => {
+	set('onsite', 'offsite', 'onsite')
+	assert.equal(check('people_count', { when: 'atleast', count: 2 }), true)
+	assert.equal(check('people_count', { when: 'atleast', count: 3 }), false)
+})
+
+test('always false while anyone is unknown', async (t) => {
+	set('onsite', 'unknown', 'onsite')
+	assert.equal(check('people_count', { when: 'any' }), false)
+	assert.equal(check('people_count', { when: 'none' }), false)
+})
