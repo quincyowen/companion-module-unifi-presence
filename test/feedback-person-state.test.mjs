@@ -20,3 +20,26 @@ const feedbacks = getFeedbacks(self)
 const check = (id, options = {}, image) => feedbacks[id].callback({ options, image })
 
 // Tests go below this line.
+
+states[1] = 'onsite'; states[2] = 'offsite'; states[3] = 'unknown';
+test('on site feedback', () => {
+    assert.equal(check('person_onsite', { person: '1' }), true);
+    assert.equal(check('person_onsite', { person: '2' }), false);
+});
+
+states[1] = 'onsite'; states[2] = 'offsite'; states[3] = 'unknown';
+test('off site feedback', () => {
+    assert.equal(check('person_offsite', { person: '2' }), true);
+    assert.equal(check('person_offsite', { person: '3' }), false);
+});
+
+states[1] = 'onsite'; states[2] = 'offsite'; states[3] = 'unknown';
+test('unknown feedback', () => {
+    assert.equal(check('person_unknown', { person: '3' }), true);
+    assert.equal(check('person_unknown', { person: 1 }), false);
+});
+
+states[1] = 'onsite'; states[2] = 'offsite'; states[3] = 'unknown';
+test('console reachable', () => {
+    assert.equal(check('console_ok'), true);
+});
