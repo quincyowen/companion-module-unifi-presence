@@ -197,4 +197,19 @@ export function normalizeMac(s) {
         return '';
     return hex.match(/../g).join(':');
 }
+/** One client from the Integration API's clients list, or null if it has no usable MAC. */
+export function clientFromIntegration(c) {
+    const mac = normalizeMac(c.macAddress ?? '');
+    if (!mac)
+        return null;
+    // Unnamed devices come back as "<hostname> <last 4 of MAC>", e.g. "Judsons-iPad-4 14:4c".
+    const name = String(c.name ?? '');
+    return {
+        mac,
+        name,
+        hostname: name.replace(/\s+[0-9a-f]{2}:[0-9a-f]{2}$/i, ''),
+        ip: String(c.ipAddress ?? ''),
+        wired: String(c.type ?? '').toUpperCase() === 'WIRED',
+    };
+}
 //# sourceMappingURL=unifi.js.map
