@@ -13,3 +13,21 @@ const { frameBuffer, RED } = await import('../dist/feedbacks.js')
 const px = (buf, w, x, y) => Array.from(buf.slice(4 * (y * w + x), 4 * (y * w + x) + 4))
 
 // Tests go below this line.
+
+test('one pixel frame on a 4x3 image', () => {
+	const b = frameBuffer(4, 3, 1, RED);
+	assert.equal(b.length, 48);
+	assert.deepEqual(px(b, 4, 0, 0), [190, 0, 0, 255]);
+	assert.deepEqual(px(b, 4, 1, 1), [0, 0, 0, 0]);
+	assert.deepEqual(px(b, 4, 2, 1), [0, 0, 0, 0]);
+	assert.deepEqual(px(b, 4, 3, 1), [190, 0, 0, 255]);
+	assert.deepEqual(px(b, 4, 1, 2), [190, 0, 0, 255]);
+});
+
+test('thickness 0 draws nothing', () => {
+	assert(frameBuffer(2, 2, 0, RED).every((v) => v === 0));
+});
+
+test('a thick frame fills a small image', () => {
+	assert.deepEqual(px(frameBuffer(4, 4, 2, RED), 4, 1, 1), [190, 0, 0, 255]);
+});
