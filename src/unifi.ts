@@ -78,17 +78,8 @@ export class UnifiClient {
 			const page = await this.getJson(`/proxy/network/integration/v1/sites/${encodeURIComponent(siteId)}/clients?offset=${offset}&limit=${limit}`)
 			const data: any[] = Array.isArray(page?.data) ? page.data : []
 			for (const c of data) {
-				const mac = normalizeMac(c.macAddress ?? '')
-				if (!mac) continue
-				// Unnamed devices come back as "<hostname> <last 4 of MAC>", e.g. "Judsons-iPad-4 14:4c".
-				const name = String(c.name ?? '')
-				out.push({
-					mac,
-					name,
-					hostname: name.replace(/\s+[0-9a-f]{2}:[0-9a-f]{2}$/i, ''),
-					ip: String(c.ipAddress ?? ''),
-					wired: String(c.type ?? '').toUpperCase() === 'WIRED',
-				})
+				const client = clientFromIntegration(c)
+				if (client) out.push(client)
 			}
 			const total = Number(page?.totalCount ?? 0)
 			if (data.length < limit || (total && offset + data.length >= total)) break
